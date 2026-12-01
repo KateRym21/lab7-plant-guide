@@ -1,0 +1,1047 @@
+/* =====================================================
+   Гід по кімнатних рослинах: стилі
+   Адаптивність:
+   - смартфон: до 767 px
+   - планшет: 768–1023 px
+   - комп'ютер: від 1024 px
+   Відносні одиниці: rem, %, vw, clamp(), min()
+   ===================================================== */
+
+/* ===== Змінні та базові стилі ===== */
+:root {
+  --green-dark: #2d5a3d;
+  --green: #2f7d4a;        /* білий текст на ньому: контраст 5:1 */
+  --green-light: #e8f3ea;
+  --bg: #fafcf9;
+  --text: #25322a;
+  --muted: #4d5d52;
+  --white: #ffffff;
+  --blue: #1f6f9f;
+  --radius: 0.875rem;
+  --shadow: 0 4px 14px rgba(45, 90, 61, 0.12);
+  --tap: 2.75rem;          /* 44 px: мінімальний розмір елемента для дотику */
+  --gutter: clamp(1rem, 4vw, 1.5rem);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;                 /* 16 px за замовчуванням */
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;              /* страховка від горизонтальної прокрутки */
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Адаптивні зображення та вбудовані елементи */
+img,
+picture,
+video,
+svg,
+iframe {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;         /* щоб липка шапка не закривала заголовок */
+}
+
+.container {
+  width: 100%;
+  max-width: 68.75rem;             /* 1100 px */
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section {
+  padding-top: clamp(2rem, 6vw, 3rem);
+  padding-bottom: clamp(2rem, 6vw, 3rem);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--green-dark);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 1.9rem);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.h2-sub {
+  margin-top: 2.5rem;
+  font-size: clamp(1.25rem, 1rem + 1.2vw, 1.5rem);
+  margin-bottom: 0.75rem;
+}
+
+/* ===== Шапка (Flexbox) ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--white);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  text-decoration: none;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.25rem;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 0.75rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+
+/* Кнопка-«бургер»: показується лише на смартфоні */
+.burger {
+  display: none;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 2px solid var(--green);
+  border-radius: 0.625rem;
+  background: transparent;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.burger-line {
+  display: block;
+  width: 1.375rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--green-dark);
+  transition: transform 0.25s, opacity 0.2s;
+}
+
+.burger[aria-expanded="true"] .burger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.burger[aria-expanded="true"] .burger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.burger[aria-expanded="true"] .burger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ===== Головний блок ===== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(3rem, 10vw, 5rem) 0;
+  background: linear-gradient(135deg, #d6ecda, #f1f8ee);
+}
+
+.hero h1 {
+  font-size: clamp(1.9rem, 1.2rem + 3.5vw, 2.8rem);
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  max-width: 38.75rem;
+  margin: 0 auto 1.75rem;
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.15rem);
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0 1.75rem;
+  background: var(--green);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 999px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+}
+
+/* ===== Загальні правила (Flexbox + flex-wrap) ===== */
+.rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.rule {
+  flex: 1 1 14rem;
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.rule-icon {
+  display: block;
+  font-size: 2.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.rule h3 {
+  margin-bottom: 0.5rem;
+}
+
+.rule p {
+  color: var(--muted);
+}
+
+/* ===== Картки рослин (CSS Grid) ===== */
+.plants-section {
+  background: var(--green-light);
+  padding: clamp(2rem, 6vw, 3rem) 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* комп'ютер: 3 колонки */
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(7.5rem, 25vw, 8.75rem);
+  font-size: 4rem;
+  background: linear-gradient(135deg, #c9e6cf, #e8f3ea);
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+.card-body h3 {
+  margin-bottom: 0.625rem;
+}
+
+.card-body p {
+  margin-top: 0.5rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  list-style: none;
+}
+
+.tags li {
+  background: var(--green-light);
+  color: var(--green-dark);
+  font-size: 0.875rem;
+  padding: 0.125rem 0.75rem;
+  border-radius: 999px;
+}
+
+/* ===== Зображення, карта (адаптивні медіа) ===== */
+.media-figure {
+  margin: 0;
+}
+
+.media-figure img {
+  display: block;
+  width: 100%;
+  height: auto;                    /* пропорції зберігаються завдяки width/height в HTML */
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.media-figure figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.media-text {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;            /* пропорції iframe не змінюються */
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: var(--green-light);
+}
+
+.embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ===== Таблиця ===== */
+.table-wrap {
+  overflow-x: auto;                /* якщо таблиця не вміщається: прокрутка всередині контейнера */
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.table-wrap:focus-visible {
+  outline: 3px solid var(--green);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+}
+
+th,
+td {
+  padding: 0.875rem 1rem;
+  text-align: left;
+}
+
+thead th {
+  background: var(--green-dark);
+  color: var(--white);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--green-light);
+}
+
+tbody tr:hover {
+  background: #d6ecda;
+}
+
+.note {
+  margin-top: 0.875rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ===== Поради ===== */
+.tips {
+  max-width: 47.5rem;
+  margin: 0 auto;
+}
+
+details {
+  background: var(--white);
+  border-radius: 0.625rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 0.75rem;
+  padding: 0 1.125rem;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0.5rem 0;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+details p {
+  padding-bottom: 0.875rem;
+  color: var(--muted);
+}
+
+/* ===== Підвал ===== */
+.site-footer {
+  background: var(--green-dark);
+  color: #e3f1e7;
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+/* =====================================================
+   Стилі для JavaScript-функцій
+   ===================================================== */
+
+/* ===== Темна тема ===== */
+body.dark {
+  --bg: #121a15;
+  --text: #e3eee6;
+  --white: #1c2821;
+  --green-light: #1f2f26;
+  --muted: #a3b5a8;
+  --green-dark: #8fd3a2;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.dark .hero {
+  background: linear-gradient(135deg, #1b3326, #14231a);
+}
+
+.dark .card-img {
+  background: linear-gradient(135deg, #25402f, #1d3025);
+}
+
+.dark thead th,
+.dark .site-footer {
+  background: #2d5a3d;
+  color: #fff;
+}
+
+.dark tbody tr:hover {
+  background: #2a4033;
+}
+
+.dark .btn:hover {
+  background: #3a7d51;
+}
+
+.dark .toolbar input,
+.dark .toolbar select {
+  border-color: #3a5545;
+}
+
+.dark .bar {
+  background: #2c3a32;
+}
+
+/* ===== Кнопка теми ===== */
+.theme-btn {
+  min-height: var(--tap);
+  min-width: var(--tap);
+  background: var(--green-light);
+  color: var(--green-dark);
+  border: 2px solid var(--green);
+  border-radius: 999px;
+  padding: 0 1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.theme-btn:hover {
+  background: var(--green);
+  color: #fff;
+}
+
+/* ===== Листочки, що падають ===== */
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.leaves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.leaf {
+  position: absolute;
+  top: -10%;
+  user-select: none;
+  animation: leaf-fall linear infinite;
+}
+
+@keyframes leaf-fall {
+  0% {
+    top: -10%;
+    transform: translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(var(--sway)) rotate(180deg);
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    top: 105%;
+    transform: translateX(calc(var(--sway) * -1)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ===== Пошук і фільтр ===== */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.toolbar input,
+.toolbar select {
+  flex: 1 1 14rem;
+  max-width: 24rem;
+  min-height: var(--tap);
+  padding: 0 1rem;
+  border: 2px solid #b9d3bf;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;                 /* 16 px: iOS не збільшує сторінку при фокусі */
+}
+
+.toolbar input:focus,
+.toolbar select:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(47, 125, 74, 0.3);
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+
+/* ===== Полив карток ===== */
+.card-img {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-img:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: -3px;
+}
+
+.card-img .emoji {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.card-img .emoji.bounce {
+  animation: bounce 0.6s;
+}
+
+@keyframes bounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.35) rotate(6deg); }
+  60% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+.hint {
+  position: absolute;
+  bottom: 0.375rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.water-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.625rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #2d5a3d;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.drop {
+  position: absolute;
+  top: -24px;
+  font-size: 1.1rem;
+  pointer-events: none;
+  animation: drop-fall 0.9s ease-in forwards;
+}
+
+@keyframes drop-fall {
+  to {
+    top: 100%;
+    opacity: 0.2;
+  }
+}
+
+.add-btn {
+  width: 100%;
+  min-height: var(--tap);
+  margin-top: 0.875rem;
+  padding: 0.5rem;
+  border: 2px solid var(--green);
+  border-radius: 0.625rem;
+  background: transparent;
+  color: var(--green-dark);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.add-btn:hover {
+  background: var(--green);
+  color: #fff;
+}
+
+/* ===== Мій садок ===== */
+.garden-hint {
+  max-width: 38.75rem;
+  margin: -0.5rem auto 1.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.garden-list {
+  list-style: none;
+  display: grid;
+  /* auto-fit + minmax + min(): колонки підлаштовуються під ширину, на вузькому екрані одна */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+
+.garden-item {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  padding: 1rem;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: pop-in 0.4s ease;
+}
+
+.garden-item.thirsty {
+  box-shadow: 0 0 0 3px #e8b04a, var(--shadow);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.g-emoji {
+  font-size: 2.2rem;
+}
+
+.g-info {
+  flex: 1;
+  min-width: 9rem;
+}
+
+.g-info small {
+  display: block;
+  margin-top: 0.375rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.bar {
+  height: 0.625rem;
+  margin-top: 0.375rem;
+  border-radius: 999px;
+  background: #dbe6de;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--green);
+  transition: width 0.6s ease, background 0.3s;
+}
+
+.bar-fill.low {
+  background: #e8863a;
+}
+
+.bar-fill.high {
+  background: #4aa3d8;
+}
+
+.g-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.water-btn,
+.remove-btn {
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 0.875rem;
+  border: none;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.water-btn {
+  background: var(--blue);
+  color: #fff;
+}
+
+.water-btn:hover {
+  background: #185a82;
+}
+
+.remove-btn {
+  background: var(--green-light);
+  color: var(--muted);
+}
+
+.remove-btn:hover {
+  background: #f3d6d2;
+  color: #8f2a1f;
+}
+
+/* ===== Сповіщення ===== */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.75rem;
+  z-index: 50;
+  max-width: calc(100vw - 2rem);
+  padding: 0.75rem 1.25rem;
+  border-radius: 1.25rem;
+  background: #2d5a3d;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translate(-50%, 30px);
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ===== Поява при прокрутці ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== Кнопка «Нагору» ===== */
+#toTop {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.5rem;
+  z-index: 40;
+  width: var(--tap);
+  height: var(--tap);
+  border: none;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, transform 0.2s, background 0.2s;
+}
+
+#toTop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Ефекти наведення лише там, де є миша (не залипають на сенсорному екрані) */
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(45, 90, 61, 0.2);
+  }
+
+  .card-img:hover .emoji {
+    transform: scale(1.1) rotate(-4deg);
+  }
+
+  .theme-btn:hover {
+    transform: scale(1.05);
+  }
+
+  .water-btn:hover,
+  #toTop:hover {
+    transform: translateY(-3px);
+  }
+
+  #toTop:hover {
+    background: var(--green-dark);
+  }
+}
+
+/* =====================================================
+   ТОЧКИ ПЕРЕЛОМУ
+   ===================================================== */
+
+/* ===== Планшет: 768–1023 px ===== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);   /* 2 колонки */
+  }
+
+  /* меню на окремому рядку під логотипом */
+  .header-inner {
+    justify-content: space-between;
+  }
+
+  .nav {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: center;
+  }
+}
+
+/* ===== Комп'ютер: від 1024 px ===== */
+@media (min-width: 1024px) {
+  .nav {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .header-tools {
+    order: 3;
+  }
+}
+
+/* ===== Смартфон: до 767 px ===== */
+@media (max-width: 767px) {
+  .cards {
+    grid-template-columns: 1fr;              /* 1 колонка */
+  }
+
+  .rule {
+    flex-basis: 100%;
+  }
+
+  .toolbar input,
+  .toolbar select {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .embed {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* Мобільне меню (бургер). Клас .js додає невеликий скрипт у <head>,
+     тому без JavaScript меню залишається видимим. */
+  .burger {
+    display: flex;
+  }
+
+  /* на вузькому екрані кнопка теми — лише значок, щоб шапка не переповнювалась */
+  .theme-label {
+    display: none;
+  }
+
+  .theme-btn {
+    padding: 0;
+  }
+
+  .js .nav {
+    display: none;
+    flex: 1 0 100%;
+    flex-direction: column;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid rgba(127, 127, 127, 0.25);
+  }
+
+  .js .nav.open {
+    display: flex;
+    animation: menu-in 0.25s ease;
+  }
+
+  .nav a {
+    width: 100%;
+    padding: 0 0.25rem;
+    border-bottom: 1px solid rgba(127, 127, 127, 0.18);
+  }
+
+  #toast {
+    bottom: 5rem;                            /* вище за кнопку «Нагору» */
+  }
+
+  /* Таблиця перебудовується у вертикальні картки */
+  .table-wrap {
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+    width: 100%;
+  }
+
+  thead {
+    position: absolute;                      /* приховано візуально, але доступно для скрінрідерів */
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  table {
+    background: transparent;
+  }
+
+  tbody tr {
+    margin-bottom: 0.875rem;
+    padding: 0.375rem 0;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--white);
+  }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    text-align: right;
+  }
+
+  td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-weight: 600;
+    color: var(--green-dark);
+    text-align: left;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== Для користувачів, яким заважає анімація ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
